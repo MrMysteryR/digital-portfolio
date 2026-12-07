@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Portfolio</title>
+  <title>Ralph — Digital Portfolio</title>
 
   <!-- Modern Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,572 +26,888 @@
     };
   </script>
 
-  <!-- React 18 & Babel (Zero-Build Setup for GitHub Pages) -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
   <style>
     html { scroll-behavior: smooth; }
+    body { font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif; }
     .hero-glow {
       background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent);
     }
-    @media print {
-      body, html { background: #ffffff !important; color: #000000 !important; }
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
-      .print-sheet {
-        background: #ffffff !important;
-        color: #000000 !important;
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-      .print-sheet * { color: #000000 !important; border-color: #d4d4d8 !important; }
-    }
   </style>
 </head>
-<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
-  <div id="root"></div>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200 min-h-screen hero-glow">
 
-  <!-- Your Existing Content File -->
-  <script src="data.js"></script>
+  <!-- Floating Glass Navbar -->
+  <header class="sticky top-4 z-40 px-4">
+    <div class="max-w-5xl mx-auto flex items-center justify-between px-5 py-3 rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-sm">
+      <a href="#top" class="font-bold tracking-tight text-sm sm:text-base flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+        <span id="nav-brand">Ralph</span>
+      </a>
 
-  <script type="text/babel">
-    const { useState, useEffect } = React;
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <a href="#resume" class="hover:text-indigo-500 transition">Resume</a>
+        <a href="#internship" class="hover:text-indigo-500 transition">Internship</a>
+        <a href="#academic" class="hover:text-indigo-500 transition">Works</a>
+        <a href="#reflections" class="hover:text-indigo-500 transition">Reflections</a>
+      </nav>
 
-    // Clean Inline SVG Icons
-    const Icon = ({ name, className = "w-4 h-4" }) => {
-      const icons = {
-        sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></>,
-        moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>,
-        printer: <><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></>,
-        download: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></>,
-        mail: <><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>,
-        github: <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>,
-        external: <><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></>,
-        code: <><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></>,
-        award: <><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></>,
-        briefcase: <><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></>,
-        graduation: <><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></>,
-        sparkles: <><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></>,
-        target: <><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></>,
-        shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>,
-        compass: <><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></>,
-        maximize: <><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></>,
-        x: <><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></>,
-      };
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-          {icons[name]}
+      <button
+        id="theme-toggle"
+        aria-label="Toggle Theme"
+        class="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-800/70 hover:border-indigo-500 transition"
+      >
+        <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
         </svg>
-      );
+        <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 hidden">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-24 space-y-24">
+    <!-- Hero Section -->
+    <section class="space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="hero-badge">Digital Portfolio</span>
+      </div>
+
+      <h1 id="hero-name" class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1]"></h1>
+      <p id="hero-title" class="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed"></p>
+      <div id="hero-links" class="flex flex-wrap items-center gap-3 pt-2"></div>
+    </section>
+
+    <!-- 1. Electronic Resume -->
+    <section id="resume" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-500">01 / Credentials</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Electronic Resume</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="printResumePdf()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
+          >
+            Print Resume
+          </button>
+          <a
+            id="download-resume-btn"
+            href="#"
+            download
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
+          >
+            Download PDF
+          </a>
+          <a
+            id="email-resume-btn"
+            href="#"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
+          >
+            Email Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Hidden iframe used to print your exact PDF directly -->
+      <iframe id="pdf-print-frame" class="hidden" title="Resume PDF Print Frame"></iframe>
+
+      <div class="rounded-3xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-10 shadow-sm space-y-8">
+        <div class="pb-6 border-b border-zinc-200 dark:border-zinc-800 space-y-3">
+          <p id="resume-summary" class="text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+          <div id="resume-contact-bar" class="flex flex-wrap gap-x-6 gap-y-1 text-xs font-mono text-zinc-500 dark:text-zinc-400"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <div class="lg:col-span-2 space-y-8">
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">Experience</h3>
+              <div id="resume-experience" class="space-y-6 border-l-2 border-zinc-200 dark:border-zinc-800 pl-5"></div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">Education</h3>
+              <div id="resume-education" class="space-y-4 border-l-2 border-zinc-200 dark:border-zinc-800 pl-5"></div>
+            </div>
+          </div>
+
+          <div class="space-y-8">
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">Skills</h3>
+              <div id="resume-skills" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">Hobbies & Interests</h3>
+              <div id="resume-interests" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Internship Learning (Unified Description + Compact Consistent Carousel) -->
+    <section id="internship" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-500">02 / Practical Experience</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Internship Learning</h2>
+        </div>
+
+        <!-- Live Google Apps Script Sandbox Button (Shown when liveDemoUrl is set) -->
+        <button
+          id="intern-live-btn"
+          class="hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 shadow-lg shadow-emerald-500/15 transition"
+        >
+          ▶ Launch Live Apps Script Demo
+        </button>
+      </div>
+
+      <!-- Unified Project Card & Compact Image Carousel -->
+      <div class="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
+        <!-- Single Description Covering All Images -->
+        <div class="p-6 sm:p-8 border-b border-zinc-200 dark:border-zinc-800 space-y-4">
+          <div class="space-y-1.5">
+            <h3 id="intern-role" class="text-xl font-bold text-indigo-500"></h3>
+            <p id="intern-overview" class="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed max-w-4xl"></p>
+          </div>
+          <div id="intern-tools" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Compact, Consistent-Height Image Carousel -->
+        <div id="intern-carousel" class="overflow-hidden">
+          <!-- Bounded Height Viewport so images aren't oversized -->
+          <div
+            id="carousel-viewport"
+            class="relative w-full h-[240px] sm:h-[330px] md:h-[370px] p-4 sm:p-6 bg-zinc-100/80 dark:bg-zinc-950 flex items-center justify-center overflow-hidden select-none"
+          >
+            <img
+              id="carousel-img"
+              src=""
+              alt="Internship System Screenshot"
+              class="max-w-full max-h-full object-contain rounded-xl shadow-md cursor-pointer transition-opacity duration-200"
+            />
+
+            <!-- Slide Counter Badge -->
+            <span
+              id="carousel-counter"
+              class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-zinc-900/85 text-white backdrop-blur-md border border-white/10"
+            >
+              1 / 5
+            </span>
+
+            <!-- Expand Fullscreen Button -->
+            <button
+              id="carousel-expand-btn"
+              aria-label="Expand Screenshot"
+              class="absolute top-3.5 right-3.5 p-2 rounded-xl bg-zinc-900/85 text-white backdrop-blur-md border border-white/10 hover:bg-indigo-600 transition"
+              title="View Full Size"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/>
+              </svg>
+            </button>
+
+            <!-- Previous Arrow -->
+            <button
+              id="carousel-prev"
+              aria-label="Previous Screenshot"
+              class="absolute left-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center bg-zinc-900/85 text-white backdrop-blur-md border border-white/10 hover:bg-indigo-600 transition shadow-lg"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+
+            <!-- Next Arrow -->
+            <button
+              id="carousel-next"
+              aria-label="Next Screenshot"
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center bg-zinc-900/85 text-white backdrop-blur-md border border-white/10 hover:bg-indigo-600 transition shadow-lg"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="w-4 h-4">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Compact Thumbnail Strip & Controls Bar -->
+          <div class="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-4">
+            <div id="carousel-thumbs" class="grid gap-2 max-w-sm w-full"></div>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <div id="carousel-dots" class="flex items-center gap-1.5"></div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  id="carousel-prev-text"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition"
+                >
+                  ← Prev
+                </button>
+                <button
+                  id="carousel-next-text"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multimedia Walkthrough Card (Automatically hidden if videoDemo.src is empty) -->
+      <div id="intern-video-card" class="hidden rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="video-title" class="text-lg font-bold"></h3>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500">
+            Multimedia Walkthrough
+          </span>
+        </div>
+        <video
+          id="intern-video"
+          controls
+          preload="metadata"
+          class="w-full max-h-[420px] rounded-2xl bg-black border border-zinc-800"
+        >
+          <source id="intern-video-src" src="" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <p id="video-caption" class="text-sm text-zinc-600 dark:text-zinc-400"></p>
+      </div>
+    </section>
+
+    <!-- 3. Public GitHub Works -->
+    <section id="academic" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-500">03 / Public GitHub Repositories</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Exemplary Academic & Dev Work</h2>
+        </div>
+
+        <!-- Dynamic Filter Tabs -->
+        <div id="filter-tabs" class="inline-flex flex-wrap p-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 gap-1"></div>
+      </div>
+
+      <p id="sync-status" class="text-xs font-mono text-indigo-400 hidden"></p>
+      <div id="academic-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. Reflections on College Life -->
+    <section id="reflections" class="scroll-mt-24 space-y-6">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-indigo-500">04 / Growth & Vision</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Reflections on College Life</h2>
+      </div>
+
+      <div id="reflections-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+  </main>
+
+  <footer id="footer-text" class="border-t border-zinc-200 dark:border-zinc-900 py-10 text-center text-xs font-mono text-zinc-500"></footer>
+
+  <!-- Full-Size Screenshot Preview Modal -->
+  <div id="image-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/90">
+    <div id="modal-box" class="max-w-5xl w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modal-counter" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 shrink-0"></span>
+          <span id="modal-title" class="font-semibold text-sm truncate"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modal-prev" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700">← Prev</button>
+          <button id="modal-next" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700">Next →</button>
+          <button id="modal-close" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-sm font-bold">✕</button>
+        </div>
+      </div>
+      <div class="w-full h-[75vh] p-4 bg-black flex items-center justify-center overflow-hidden">
+        <img id="modal-img" src="" alt="Full Size Preview" class="max-w-full max-h-full object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Live App Sandbox Modal -->
+  <div id="demo-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-zinc-950/95">
+    <div id="demo-box" class="max-w-6xl w-full h-[88vh] rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xl flex flex-col">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="demo-title" class="font-bold text-sm truncate capitalize"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            id="demo-external-btn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
+          >
+            Open in New Tab ↗
+          </a>
+          <button
+            id="demo-close"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition"
+          >
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div class="px-5 py-2 text-xs font-mono text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+        <span id="demo-url-label" class="truncate"></span>
+        <span class="shrink-0 hidden sm:inline">Blank frame? Click "Open in New Tab ↗"</span>
+      </div>
+      <iframe
+        id="demo-iframe"
+        src="about:blank"
+        title="Live Project Sandbox"
+        class="w-full flex-1 bg-white"
+        allow="fullscreen; gamepad; autoplay"
+      ></iframe>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EDIT YOUR PORTFOLIO CONTENT HERE
+    // =========================================================================
+    const PORTFOLIO_DATA = {
+      profile: {
+        name: "Jose Antonio Rafael Y. Festin",
+        nickname: "Ralph",
+        title: "BS Information Systems • Full Stack & Web Developer",
+        email: "ralphfestin57@gmail.com",
+        phone: "+639912923588",
+        location: "Western Bicutan, Taguig, 1630 Metro Manila",
+        github: "https://github.com/MrMysteryR",
+        linkedin: "https://www.linkedin.com/in/jose-antonio-rafael-festin-082925278",
+        facebook: "https://www.facebook.com/jose.antonio.rafael.festin/",
+        resumePdf: "assets/Resume.pdf"
+      },
+
+      // Automatically pulls ONLY public repositories from MrMysteryR
+      githubSync: {
+        enabled: true,
+        username: "MrMysteryR",
+        filterTopic: "", // Leave "" to show all public repos, or set to "portfolio" to filter by topic
+        excludeRepos: ["digital-portfolio", "MrMysteryR"],
+        maxRepos: 12,
+        liveDemos: {
+          // "repo-name": "https://your-live-demo-url.com"
+        }
+      },
+
+      resume: {
+        summary:
+          "BS Information Systems student at De La Salle College of Saint Benilde and consistent Dean's Lister experienced in full-stack web development, Google Apps Script automation, and interactive JavaScript game development.",
+        education: [
+          {
+            degree: "Bachelor of Science in Information Systems",
+            school: "De La Salle College Of Saint Benilde",
+            period: "2024 – 2027",
+            bullets: [
+              "Dean's Lister 1st Term and 2nd Term (2nd year)",
+              "Dean's Lister 1st Term and 2nd Term (3rd year)"
+            ]
+          }
+        ],
+        experience: [
+          {
+            role: "Full Stack Developer",
+            company: "De La Salle College Of Saint Benilde",
+            period: "10/2026 – 12/2026",
+            bullets: [
+              "Developed a role-based Housekeeping Management Portal using Google Apps Script and Google Sheets to automate multi-campus routine scheduling, employee management, and real-time task notifications."
+            ]
+          },
+          {
+            role: "Volunteer Web Developer",
+            company: "Benilde STRAINS",
+            period: "06/2024 – 09/2026",
+            bullets: [
+              "Developed interactive web games using JavaScript and Visual Studio Code for the Student Trainers (STRAINS) annual Interaktive websites from 2024 to 2026.",
+              "Created 3 out of 6 games during my volunteer on 2024 and contributing to the creation of 1 other.",
+              "Created 2 web games and guided other members in their task during my volunteer on 2025."
+            ]
+          },
+          {
+            role: "Student Assistant",
+            company: "Thy Covenant Montessori School",
+            period: "09/2022 – 02/2023",
+            bullets: [
+              "Provided support to teachers and faculty with daily tasks and ensured smooth classroom operations."
+            ]
+          }
+        ],
+        skills: [
+          "C# Programming",
+          "Python Programming",
+          "Web Development",
+          "HTML, CSS, and JavaScript",
+          "Vibe Coding",
+          "Willingness to learn"
+        ],
+        interests: [
+          "Playing Video Games",
+          "Watching Shows",
+          "Learning New Things",
+          "Playing The Violin"
+        ]
+      },
+
+      internship: {
+        roleTitle: "Full Stack Developer — De La Salle College Of Saint Benilde (10/2026 – 12/2026)",
+        overview:
+          "Developed a role-based Housekeeping Management Portal using Google Apps Script and Google Sheets to automate multi-campus routine scheduling, location and employee management, and real-time task notifications across campuses.",
+        tools: [
+          "Google Apps Script",
+          "HTML / CSS / JavaScript",
+          "Google Sheets"
+        ],
+        liveDemoUrl: "", // Optional: Paste your Google Apps Script sandbox /exec URL here
+        videoDemo: {
+          title: "Housekeeping Management Portal — System Walkthrough",
+          src: "", // Optional: Set to "assets/internship-demo.mp4" if you add a screen recording
+          caption: "Screen recording demonstrating multi-campus routine scheduling, employee management, and real-time task notifications."
+        },
+        // Your 5 Internship Images (Check that filenames & extensions match your assets/ folder)
+        images: [
+          "assets/internship-1.png",
+          "assets/internship-2.png",
+          "assets/internship-3.png",
+          "assets/internship-4.png",
+          "assets/internship-5.png"
+        ]
+      },
+
+      reflections: {
+        lessonsLearned:
+          "College taught me that building reliable software requires both technical problem-solving and teamwork—from developing campus-wide systems to mentoring fellow developers on interactive web projects.",
+        careerGoals:
+          "My goal is to build a career as a Full Stack Developer or Business Systems Analyst, creating practical web applications and automated workflows that solve real organizational needs.",
+        commitmentStatement:
+          "I am committed to continuous learning, writing clean and maintainable code, and collaborating effectively to deliver user-friendly digital solutions.",
+        nextSteps:
+          "Complete my BS Information Systems degree at De La Salle College of Saint Benilde, publish live playable demos of my web and game projects on GitHub, and continue expanding my full-stack development toolkit."
+      }
     };
 
-    function PortfolioApp() {
-      const data = PORTFOLIO_DATA;
-      const [darkMode, setDarkMode] = useState(true);
-      const [projects, setProjects] = useState([]);
-      const [filter, setFilter] = useState("all");
-      const [syncing, setSyncing] = useState(false);
-      const [modalImage, setModalImage] = useState(null);
+    // =========================================================================
+    // RENDERING & INTERACTIVE LOGIC
+    // =========================================================================
+    const d = PORTFOLIO_DATA;
 
-      useEffect(() => {
-        document.title = `${data.profile.name} — Portfolio`;
-      }, [data.profile.name]);
+    // Print Actual PDF Function
+    const pdfFrame = document.getElementById("pdf-print-frame");
+    pdfFrame.src = d.profile.resumePdf;
 
-      useEffect(() => {
-        const root = document.documentElement;
-        if (darkMode) root.classList.add("dark");
-        else root.classList.remove("dark");
-      }, [darkMode]);
-
-      // Fetch & Merge GitHub Repos + Manual Academic Work
-      useEffect(() => {
-        async function loadProjects() {
-          const manualItems = (data.academicWork || []).map((item) => ({
-            ...item,
-            source: "academic",
-          }));
-          setProjects(manualItems);
-
-          const gh = data.githubSync;
-          if (!gh || !gh.enabled || !gh.username || gh.username === "yourusername") return;
-
-          setSyncing(true);
-          try {
-            const res = await fetch(`https://api.github.com/users/${gh.username}/repos?sort=updated&per_page=30`);
-            if (res.ok) {
-              const repos = await res.json();
-              const topic = (gh.filterTopic || "").toLowerCase();
-              const excluded = (gh.excludeRepos || []).map((r) => r.toLowerCase());
-
-              const synced = repos
-                .filter((r) => !r.fork)
-                .filter((r) => !excluded.includes(r.name.toLowerCase()))
-                .filter((r) => !topic || (r.topics && r.topics.includes(topic)))
-                .slice(0, gh.maxRepos || 6)
-                .map((r) => ({
-                  title: r.name.replace(/[-_]/g, " "),
-                  type: r.language ? `GitHub • ${r.language}` : "GitHub Project",
-                  image: `https://opengraph.githubassets.com/1/${gh.username}/${r.name}`,
-                  description: r.description || "Source code, documentation, and implementation details on GitHub.",
-                  liveUrl: r.homepage || "",
-                  repoUrl: r.html_url,
-                  source: "github",
-                }));
-
-              setProjects([...synced, ...manualItems]);
-            }
-          } catch (err) {
-            console.warn("GitHub sync skipped:", err);
-          } finally {
-            setSyncing(false);
-          }
-        }
-        loadProjects();
-      }, []);
-
-      const filteredProjects = projects.filter((p) => {
-        if (filter === "github") return p.source === "github";
-        if (filter === "academic") return p.source === "academic";
-        return true;
-      });
-
-      const reflectionCards = [
-        { title: "Lessons Learned from College Life", text: data.reflections.lessonsLearned, icon: "sparkles", accent: "text-indigo-400 bg-indigo-500/10" },
-        { title: "Career Goals", text: data.reflections.careerGoals, icon: "target", accent: "text-emerald-400 bg-emerald-500/10" },
-        { title: "Personal Commitment Statement", text: data.reflections.commitmentStatement, icon: "shield", accent: "text-amber-400 bg-amber-500/10" },
-        { title: "Next Steps", text: data.reflections.nextSteps, icon: "compass", accent: "text-sky-400 bg-sky-500/10" },
-      ];
-
-      return (
-        <div className="min-h-screen hero-glow">
-          {/* Floating Glass Navbar */}
-          <header className="no-print sticky top-4 z-40 px-4">
-            <div className="max-w-5xl mx-auto flex items-center justify-between px-5 py-3 rounded-2xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md border border-zinc-200 dark:border-zinc-800 shadow-sm">
-              <a href="#top" className="font-bold tracking-tight text-sm sm:text-base flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                <span>{data.profile.name.split(" ")[0]}</span>
-              </a>
-
-              <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                <a href="#resume" className="hover:text-indigo-500 transition">Resume</a>
-                <a href="#internship" className="hover:text-indigo-500 transition">Internship</a>
-                <a href="#academic" className="hover:text-indigo-500 transition">Academic Work</a>
-                <a href="#reflections" className="hover:text-indigo-500 transition">Reflections</a>
-              </nav>
-
-              <button
-                onClick={() => setDarkMode(!darkMode)}
-                aria-label="Toggle Theme"
-                className="p-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-800/70 hover:border-indigo-500 transition"
-              >
-                <Icon name={darkMode ? "sun" : "moon"} className="w-4 h-4" />
-              </button>
-            </div>
-          </header>
-
-          <main id="top" className="max-w-5xl mx-auto px-4 sm:px-6 pt-14 pb-24 space-y-24">
-            {/* Hero Section */}
-            <section className="no-print space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>Digital Portfolio • {data.profile.location}</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1]">
-                {data.profile.name}
-              </h1>
-
-              <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-                {data.profile.title}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href="#resume"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition"
-                >
-                  View Electronic Resume
-                </a>
-                <a
-                  href={data.profile.github}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
-                >
-                  <Icon name="github" /> GitHub
-                </a>
-                <a
-                  href={data.profile.linkedin}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
-                >
-                  <Icon name="external" /> LinkedIn
-                </a>
-                <a
-                  href={`mailto:${data.profile.email}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
-                >
-                  <Icon name="mail" /> {data.profile.email}
-                </a>
-              </div>
-            </section>
-
-            {/* 1. Electronic Resume */}
-            <section id="resume" className="scroll-mt-24 space-y-6">
-              <div className="no-print flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-indigo-500">01 / Credentials</span>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Electronic Resume</h2>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
-                  >
-                    <Icon name="printer" /> Print Resume
-                  </button>
-                  <a
-                    href={data.profile.resumePdf}
-                    download
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
-                  >
-                    <Icon name="download" /> Download PDF
-                  </a>
-                  <a
-                    href={`mailto:${data.profile.email}?subject=Resume%20-%20${encodeURIComponent(data.profile.name)}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition"
-                  >
-                    <Icon name="mail" /> Email Resume
-                  </a>
-                </div>
-              </div>
-
-              <div className="print-sheet rounded-3xl bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-10 shadow-sm space-y-8">
-                {/* Print Header (Hidden on Screen) */}
-                <div className="print-only hidden border-b-2 border-black pb-3 mb-4">
-                  <h1 className="text-2xl font-bold">{data.profile.name}</h1>
-                  <p className="text-sm">{data.profile.email} • {data.profile.location} • {data.profile.github}</p>
-                </div>
-
-                <p className="text-zinc-600 dark:text-zinc-300 leading-relaxed pb-6 border-b border-zinc-200 dark:border-zinc-800">
-                  {data.resume.summary}
-                </p>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                  {/* Left 2 Columns: Experience & Education */}
-                  <div className="lg:col-span-2 space-y-8">
-                    <div>
-                      <h3 className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">
-                        <Icon name="briefcase" /> Experience
-                      </h3>
-                      <div className="space-y-6 border-l-2 border-zinc-200 dark:border-zinc-800 pl-5">
-                        {data.resume.experience.map((exp, idx) => (
-                          <div key={idx} className="space-y-1.5">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <h4 className="font-bold text-base">{exp.role}</h4>
-                              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
-                                {exp.period}
-                              </span>
-                            </div>
-                            <div className="text-sm font-medium text-indigo-500">{exp.company}</div>
-                            <ul className="list-disc pl-4 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 pt-1">
-                              {exp.bullets.map((b, i) => <li key={i}>{b}</li>)}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">
-                        <Icon name="graduation" /> Education
-                      </h3>
-                      <div className="space-y-4 border-l-2 border-zinc-200 dark:border-zinc-800 pl-5">
-                        {data.resume.education.map((edu, idx) => (
-                          <div key={idx} className="space-y-1">
-                            <div className="flex flex-wrap items-baseline justify-between gap-2">
-                              <h4 className="font-bold text-base">{edu.degree}</h4>
-                              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
-                                {edu.period}
-                              </span>
-                            </div>
-                            <div className="text-sm font-medium text-indigo-500">{edu.school}</div>
-                            <p className="text-sm text-zinc-600 dark:text-zinc-400">{edu.details}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right Column: Skills & Certifications */}
-                  <div className="space-y-8">
-                    <div>
-                      <h3 className="text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">
-                        Technical Stack
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {data.resume.skills.map((skill, idx) => (
-                          <span
-                            key={idx}
-                            className="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-zinc-200"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-500 mb-4">
-                        <Icon name="award" /> Certifications
-                      </h3>
-                      <div className="space-y-2.5">
-                        {data.resume.certifications.map((cert, idx) => (
-                          <div
-                            key={idx}
-                            className="p-3.5 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 text-sm font-medium"
-                          >
-                            {cert}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* 2. Internship Learning */}
-            <section id="internship" className="no-print scroll-mt-24 space-y-6">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-indigo-500">02 / Practical Experience</span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Internship Learning</h2>
-                <p className="text-indigo-500 font-semibold mt-2">{data.internship.roleTitle}</p>
-                <p className="text-zinc-600 dark:text-zinc-400 max-w-3xl mt-1">{data.internship.overview}</p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {data.internship.tasks.map((task, idx) => (
-                  <article
-                    key={idx}
-                    className="group rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden flex flex-col hover:border-indigo-500/60 transition"
-                  >
-                    <div
-                      onClick={() => setModalImage({ src: task.image, title: task.title })}
-                      className="relative aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden cursor-pointer"
-                    >
-                      <img
-                        src={task.image}
-                        alt={task.title}
-                        onError={(e) => { e.target.style.display = "none"; }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                      />
-                      <span className="absolute bottom-3 right-3 p-2 rounded-lg bg-zinc-950/80 text-white opacity-0 group-hover:opacity-100 transition">
-                        <Icon name="maximize" className="w-4 h-4" />
-                      </span>
-                    </div>
-
-                    <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                      <div>
-                        <h3 className="text-lg font-bold">{task.title}</h3>
-                        <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 leading-relaxed">
-                          {task.description}
-                        </p>
-                      </div>
-                      <div className="pt-2">
-                        <span className="inline-block px-3 py-1 rounded-lg text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                          {task.tools}
-                        </span>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-
-              {/* Multimedia Walkthrough Card */}
-              <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-bold">{data.internship.videoDemo.title}</h3>
-                  <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-500">
-                    Multimedia Walkthrough
-                  </span>
-                </div>
-                <video
-                  controls
-                  preload="metadata"
-                  className="w-full max-h-[480px] rounded-2xl bg-black border border-zinc-800"
-                >
-                  <source src={data.internship.videoDemo.src} type="video/mp4" />
-                  Your browser does not support embedded video.
-                </video>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">{data.internship.videoDemo.caption}</p>
-              </div>
-            </section>
-
-            {/* 3. Exemplary Academic Work */}
-            <section id="academic" className="no-print scroll-mt-24 space-y-6">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-indigo-500">03 / Selected Projects</span>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Exemplary Academic Work</h2>
-                </div>
-
-                {/* Interactive Filter Tabs */}
-                <div className="inline-flex p-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                  {[
-                    { id: "all", label: "All Work" },
-                    { id: "github", label: "GitHub Repos" },
-                    { id: "academic", label: "Academic & Docs" },
-                  ].map((tab) => (
-                    <button
-                      key={tab.id}
-                      onClick={() => setFilter(tab.id)}
-                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
-                        filter === tab.id
-                          ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm"
-                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {syncing && (
-                <p className="text-xs font-mono text-indigo-400">Syncing live repositories from GitHub...</p>
-              )}
-
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredProjects.map((proj, idx) => (
-                  <article
-                    key={idx}
-                    className="group rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden flex flex-col hover:border-indigo-500/60 hover:-translate-y-1 transition duration-200"
-                  >
-                    <div className="aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
-                      <img
-                        src={proj.image}
-                        alt={proj.title}
-                        onError={(e) => { e.target.style.display = "none"; }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                      />
-                    </div>
-
-                    <div className="p-6 flex-1 flex flex-col">
-                      <span className="self-start px-2.5 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-3">
-                        {proj.type}
-                      </span>
-
-                      <h3 className="text-lg font-bold capitalize leading-snug">{proj.title}</h3>
-                      <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-2 mb-6 flex-1 leading-relaxed">
-                        {proj.description}
-                      </p>
-
-                      {proj.source === "github" ? (
-                        <div className="flex flex-wrap items-center gap-2 pt-2">
-                          {proj.liveUrl && (
-                            <a
-                              href={proj.liveUrl}
-                              target="_blank"
-                              rel="noopener"
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
-                            >
-                              <Icon name="external" className="w-3.5 h-3.5" /> Test Live App
-                            </a>
-                          )}
-                          <a
-                            href={proj.repoUrl}
-                            target="_blank"
-                            rel="noopener"
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
-                              proj.liveUrl
-                                ? "bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700"
-                                : "bg-indigo-600 hover:bg-indigo-500 text-white"
-                            }`}
-                          >
-                            <Icon name="code" className="w-3.5 h-3.5" /> Source Code
-                          </a>
-                        </div>
-                      ) : (
-                        <a
-                          href={proj.linkUrl}
-                          target="_blank"
-                          rel="noopener"
-                          className="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
-                        >
-                          <Icon name="external" className="w-3.5 h-3.5" /> {proj.linkLabel || "View Work"}
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            {/* 4. Reflections on College Life */}
-            <section id="reflections" className="no-print scroll-mt-24 space-y-6">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-indigo-500">04 / Growth & Vision</span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Reflections on College Life</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {reflectionCards.map((card, idx) => (
-                  <article
-                    key={idx}
-                    className="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-4 hover:border-indigo-500/40 transition"
-                  >
-                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center ${card.accent}`}>
-                      <Icon name={card.icon} className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-lg font-bold">{card.title}</h3>
-                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                      {card.text}
-                    </p>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </main>
-
-          <footer className="no-print border-t border-zinc-200 dark:border-zinc-900 py-10 text-center text-xs font-mono text-zinc-500">
-            © {new Date().getFullYear()} {data.profile.name} • Built with React & Tailwind CSS
-          </footer>
-
-          {/* Solid Screenshot Preview Modal */}
-          {modalImage && (
-            <div
-              onClick={() => setModalImage(null)}
-              className="no-print fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/90"
-            >
-              <div
-                onClick={(e) => e.stopPropagation()}
-                className="max-w-4xl w-full rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-2xl"
-              >
-                <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
-                  <span className="font-semibold text-sm">{modalImage.title}</span>
-                  <button
-                    onClick={() => setModalImage(null)}
-                    className="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                  >
-                    <Icon name="x" />
-                  </button>
-                </div>
-                <img src={modalImage.src} alt={modalImage.title} className="w-full max-h-[80vh] object-contain bg-black" />
-              </div>
-            </div>
-          )}
-        </div>
-      );
+    function printResumePdf() {
+      try {
+        pdfFrame.contentWindow.focus();
+        pdfFrame.contentWindow.print();
+      } catch (e) {
+        window.open(d.profile.resumePdf, "_blank");
+      }
     }
 
-    const root = ReactDOM.createRoot(document.getElementById("root"));
-    root.render(<PortfolioApp />);
+    // Theme Toggle
+    const themeBtn = document.getElementById("theme-toggle");
+    const iconSun = document.getElementById("icon-sun");
+    const iconMoon = document.getElementById("icon-moon");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      iconSun.classList.toggle("hidden", !isDark);
+      iconMoon.classList.toggle("hidden", isDark);
+    });
+
+    // Populate Hero & Profile
+    document.title = `${d.profile.nickname || d.profile.name} — Portfolio`;
+    document.getElementById("nav-brand").textContent = d.profile.nickname || d.profile.name.split(" ")[0];
+    document.getElementById("hero-badge").textContent = `Digital Portfolio • ${d.profile.location}`;
+    document.getElementById("hero-name").textContent = d.profile.nickname
+      ? `${d.profile.name} (${d.profile.nickname})`
+      : d.profile.name;
+    document.getElementById("hero-title").textContent = d.profile.title;
+    document.getElementById("download-resume-btn").href = d.profile.resumePdf;
+    document.getElementById("email-resume-btn").href = `mailto:${d.profile.email}?subject=Resume%20-%20${encodeURIComponent(d.profile.name)}`;
+    document.getElementById("footer-text").textContent = `© ${new Date().getFullYear()} ${d.profile.name} • Hosted on GitHub Pages`;
+
+    document.getElementById("hero-links").innerHTML = `
+      <a href="#resume" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition">View Electronic Resume</a>
+      ${d.profile.github ? `<a href="${d.profile.github}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition">GitHub</a>` : ""}
+      ${d.profile.linkedin ? `<a href="${d.profile.linkedin}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition">LinkedIn</a>` : ""}
+      ${d.profile.facebook ? `<a href="${d.profile.facebook}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition">Facebook</a>` : ""}
+      <a href="mailto:${d.profile.email}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-indigo-500 transition">${d.profile.email}</a>
+    `;
+
+    // Populate Resume
+    document.getElementById("resume-summary").textContent = d.resume.summary;
+    document.getElementById("resume-contact-bar").innerHTML = `
+      <span>📍 ${d.profile.location}</span>
+      ${d.profile.phone ? `<span>📞 ${d.profile.phone}</span>` : ""}
+      <span>✉️ ${d.profile.email}</span>
+    `;
+
+    document.getElementById("resume-experience").innerHTML = (d.resume.experience || []).map(exp => `
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 class="font-bold text-base">${exp.role}</h4>
+          <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">${exp.period}</span>
+        </div>
+        <div class="text-sm font-medium text-indigo-500">${exp.company}</div>
+        <ul class="list-disc pl-4 space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 pt-1">
+          ${(exp.bullets || []).map(b => `<li>${b}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+
+    document.getElementById("resume-education").innerHTML = (d.resume.education || []).map(edu => `
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h4 class="font-bold text-base">${edu.degree}</h4>
+          <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">${edu.period}</span>
+        </div>
+        <div class="text-sm font-medium text-indigo-500">${edu.school}</div>
+        ${edu.details ? `<p class="text-sm text-zinc-600 dark:text-zinc-400">${edu.details}</p>` : ""}
+        ${edu.bullets ? `<ul class="list-disc pl-4 space-y-1 text-sm text-zinc-600 dark:text-zinc-400 pt-1">${edu.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : ""}
+      </div>
+    `).join("");
+
+    document.getElementById("resume-skills").innerHTML = (d.resume.skills || []).map(s => `
+      <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700/80 text-zinc-800 dark:text-zinc-200">${s}</span>
+    `).join("");
+
+    document.getElementById("resume-interests").innerHTML = (d.resume.interests || []).map(item => `
+      <div class="p-3 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 text-sm font-medium">${item}</div>
+    `).join("");
+
+    // =========================================================================
+    // INTERNSHIP UNIFIED DESCRIPTION & COMPACT 5-IMAGE CAROUSEL
+    // =========================================================================
+    document.getElementById("intern-role").textContent = d.internship.roleTitle;
+    document.getElementById("intern-overview").textContent = d.internship.overview;
+    document.getElementById("intern-tools").innerHTML = (d.internship.tools || []).map(tool => `
+      <span class="px-3 py-1 rounded-lg text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">${tool}</span>
+    `).join("");
+
+    const slides = (d.internship.images || []).map(item =>
+      typeof item === "string" ? item : item.src
+    );
+    let currentSlide = 0;
+
+    const carouselBox = document.getElementById("intern-carousel");
+    const carouselImg = document.getElementById("carousel-img");
+    const carouselCounter = document.getElementById("carousel-counter");
+    const carouselThumbs = document.getElementById("carousel-thumbs");
+    const carouselDots = document.getElementById("carousel-dots");
+    const modal = document.getElementById("image-modal");
+
+    function updateModalContent() {
+      if (!slides.length) return;
+      document.getElementById("modal-counter").textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById("modal-title").textContent = d.internship.roleTitle;
+      document.getElementById("modal-img").src = slides[currentSlide];
+    }
+
+    function goToSlide(index) {
+      if (!slides.length) {
+        carouselBox.classList.add("hidden");
+        return;
+      }
+      currentSlide = (index + slides.length) % slides.length;
+
+      carouselImg.src = slides[currentSlide];
+      carouselImg.alt = `${d.internship.roleTitle} — Screenshot ${currentSlide + 1}`;
+      carouselCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+
+      // Compact Grid Thumbnails (No overflow or scrollbars)
+      carouselThumbs.style.gridTemplateColumns = `repeat(${Math.min(slides.length, 5)}, minmax(0, 1fr))`;
+
+      carouselThumbs.innerHTML = slides.map((src, i) => `
+        <button
+          data-slide-idx="${i}"
+          aria-label="Go to screenshot ${i + 1}"
+          class="thumb-btn relative w-full h-11 sm:h-12 rounded-lg overflow-hidden bg-zinc-950 transition ${
+            i === currentSlide
+              ? "ring-2 ring-indigo-500 opacity-100"
+              : "opacity-50 hover:opacity-85"
+          }"
+        >
+          <img src="${src}" alt="Thumbnail ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+
+      carouselThumbs.querySelectorAll(".thumb-btn").forEach(btn => {
+        btn.addEventListener("click", () => goToSlide(Number(btn.dataset.slideIdx)));
+      });
+
+      // Dot Indicators
+      carouselDots.innerHTML = slides.map((_, i) => `
+        <button
+          data-dot-idx="${i}"
+          aria-label="Screenshot ${i + 1}"
+          class="dot-btn h-2 rounded-full transition-all ${
+            i === currentSlide
+              ? "w-6 bg-indigo-500"
+              : "w-2 bg-zinc-300 dark:bg-zinc-700 hover:bg-indigo-400"
+          }"
+        ></button>
+      `).join("");
+
+      carouselDots.querySelectorAll(".dot-btn").forEach(btn => {
+        btn.addEventListener("click", () => goToSlide(Number(btn.dataset.dotIdx)));
+      });
+
+      if (!modal.classList.contains("hidden")) {
+        updateModalContent();
+      }
+    }
+
+    document.getElementById("carousel-prev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("carousel-next").addEventListener("click", () => goToSlide(currentSlide + 1));
+    document.getElementById("carousel-prev-text").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("carousel-next-text").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    // Touch Swipe Support on Mobile
+    let touchStartX = 0;
+    const viewport = document.getElementById("carousel-viewport");
+    viewport.addEventListener("touchstart", e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    viewport.addEventListener("touchend", e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) {
+        goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // Lightbox Modal Listeners
+    function openLightbox() {
+      updateModalContent();
+      modal.classList.remove("hidden");
+    }
+    carouselImg.addEventListener("click", openLightbox);
+    document.getElementById("carousel-expand-btn").addEventListener("click", openLightbox);
+
+    modal.addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("modal-box").addEventListener("click", e => e.stopPropagation());
+    document.getElementById("modal-close").addEventListener("click", () => modal.classList.add("hidden"));
+    document.getElementById("modal-prev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("modal-next").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    // Keyboard Left/Right Arrow Navigation when Lightbox is open
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("hidden")) {
+        if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+        if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+        if (e.key === "Escape") modal.classList.add("hidden");
+      }
+    });
+
+    goToSlide(0);
+
+    // =========================================================================
+    // INTERACTIVE LIVE APP SANDBOX MODAL
+    // =========================================================================
+    const demoModal = document.getElementById("demo-modal");
+    const demoIframe = document.getElementById("demo-iframe");
+
+    function openLiveDemo(proj) {
+      if (!proj || !proj.liveUrl) return;
+      document.getElementById("demo-title").textContent = proj.title;
+      document.getElementById("demo-url-label").textContent = proj.liveUrl;
+      document.getElementById("demo-external-btn").href = proj.liveUrl;
+      demoIframe.src = proj.liveUrl;
+      demoModal.classList.remove("hidden");
+    }
+
+    function closeLiveDemo() {
+      demoModal.classList.add("hidden");
+      demoIframe.src = "about:blank";
+    }
+
+    demoModal.addEventListener("click", closeLiveDemo);
+    document.getElementById("demo-box").addEventListener("click", e => e.stopPropagation());
+    document.getElementById("demo-close").addEventListener("click", closeLiveDemo);
+
+    // Wire Live Google Apps Script Sandbox Button (If Provided)
+    const internLiveBtn = document.getElementById("intern-live-btn");
+    if (d.internship.liveDemoUrl) {
+      internLiveBtn.classList.remove("hidden");
+      internLiveBtn.addEventListener("click", () => {
+        openLiveDemo({
+          title: d.internship.roleTitle,
+          liveUrl: d.internship.liveDemoUrl
+        });
+      });
+    }
+
+    // Populate Video Only If Provided
+    const videoCard = document.getElementById("intern-video-card");
+    if (d.internship.videoDemo && d.internship.videoDemo.src) {
+      videoCard.classList.remove("hidden");
+      document.getElementById("video-title").textContent = d.internship.videoDemo.title;
+      document.getElementById("intern-video-src").src = d.internship.videoDemo.src;
+      document.getElementById("intern-video").load();
+      document.getElementById("video-caption").textContent = d.internship.videoDemo.caption;
+    }
+
+    // =========================================================================
+    // PUBLIC GITHUB REPOSITORIES SYNC
+    // =========================================================================
+    let allRepos = [];
+    let visibleRepos = [];
+    let currentFilter = "all";
+
+    function renderFilterTabs() {
+      const tabsContainer = document.getElementById("filter-tabs");
+      const testableCount = allRepos.filter(r => Boolean(r.liveUrl)).length;
+      const languages = [...new Set(allRepos.map(r => r.language).filter(Boolean))];
+
+      const tabs = [
+        { id: "all", label: `All Public (${allRepos.length})` },
+        ...(testableCount > 0 ? [{ id: "live", label: `▶ Testable Live (${testableCount})` }] : []),
+        ...languages.map(lang => ({ id: lang, label: lang }))
+      ];
+
+      if (tabs.length <= 1) {
+        tabsContainer.classList.add("hidden");
+        return;
+      }
+
+      tabsContainer.classList.remove("hidden");
+      tabsContainer.innerHTML = tabs.map(tab => {
+        const active = currentFilter === tab.id;
+        return `
+          <button
+            data-filter="${tab.id}"
+            class="lang-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+              active
+                ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm"
+                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+            }"
+          >
+            ${tab.label}
+          </button>
+        `;
+      }).join("");
+
+      tabsContainer.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          renderFilterTabs();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById("academic-grid");
+      visibleRepos = allRepos.filter(r => {
+        if (currentFilter === "all") return true;
+        if (currentFilter === "live") return Boolean(r.liveUrl);
+        return r.language === currentFilter;
+      });
+
+      if (!visibleRepos.length) {
+        grid.innerHTML = `<p class="text-sm text-zinc-500 col-span-full">No public repositories match this filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = visibleRepos.map((proj, idx) => `
+        <article class="group rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 overflow-hidden flex flex-col hover:border-indigo-500/60 hover:-translate-y-1 transition duration-200">
+          <div class="relative aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden border-b border-zinc-200 dark:border-zinc-800">
+            <img src="${proj.image}" alt="${proj.title}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            ${proj.liveUrl ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-emerald-500 text-zinc-950 shadow">Live Demo</span>` : ""}
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <span class="self-start px-2.5 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-3">${proj.type}</span>
+            <h3 class="text-lg font-bold capitalize leading-snug">${proj.title}</h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-2 mb-6 flex-1 leading-relaxed">${proj.description}</p>
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              ${proj.liveUrl ? `<button data-demo-idx="${idx}" class="test-live-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition">▶ Test Live App</button>` : ""}
+              <a href="${proj.repoUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${proj.liveUrl ? "bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700" : "bg-indigo-600 hover:bg-indigo-500 text-white"} transition">Source Code</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".test-live-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          openLiveDemo(visibleRepos[Number(btn.dataset.demoIdx)]);
+        });
+      });
+    }
+
+    async function syncGitHub() {
+      const gh = d.githubSync;
+      if (!gh || !gh.enabled || !gh.username) return;
+
+      const status = document.getElementById("sync-status");
+      status.textContent = `Fetching public repositories from @${gh.username}...`;
+      status.classList.remove("hidden");
+
+      try {
+        const res = await fetch(`https://api.github.com/users/${gh.username}/repos?type=public&sort=updated&per_page=50`);
+        if (res.ok) {
+          const repos = await res.json();
+          const topic = (gh.filterTopic || "").toLowerCase();
+          const excluded = (gh.excludeRepos || []).map(r => r.toLowerCase());
+          const customDemos = gh.liveDemos || {};
+
+          allRepos = repos
+            .filter(r => !r.private && !r.fork)
+            .filter(r => !excluded.includes(r.name.toLowerCase()))
+            .filter(r => !topic || (r.topics && r.topics.includes(topic)))
+            .slice(0, gh.maxRepos || 12)
+            .map(r => {
+              const autoPagesUrl = r.has_pages
+                ? `https://${gh.username.toLowerCase()}.github.io/${r.name}/`
+                : "";
+              const liveUrl = customDemos[r.name] || r.homepage || autoPagesUrl;
+
+              return {
+                title: r.name.replace(/[-_]/g, " "),
+                language: r.language || "Code",
+                type: r.language ? `Public Repo • ${r.language}` : "Public Repository",
+                image: `https://opengraph.githubassets.com/1/${gh.username}/${r.name}`,
+                description: r.description || "Public source code and documentation available on GitHub.",
+                liveUrl,
+                repoUrl: r.html_url
+              };
+            });
+
+          renderFilterTabs();
+          renderProjects();
+        }
+      } catch (err) {
+        console.warn("GitHub sync failed:", err);
+        document.getElementById("academic-grid").innerHTML = `<p class="text-sm text-zinc-500 col-span-full">Unable to load repositories right now. <a href="${d.profile.github}" target="_blank" class="text-indigo-500 underline">View directly on GitHub</a>.</p>`;
+      } finally {
+        status.classList.add("hidden");
+      }
+    }
+    syncGitHub();
+
+    // Populate Reflections
+    const reflectionItems = [
+      { title: "Lessons Learned from College Life", text: d.reflections.lessonsLearned, badge: "01", accent: "text-indigo-400 bg-indigo-500/10" },
+      { title: "Career Goals", text: d.reflections.careerGoals, badge: "02", accent: "text-emerald-400 bg-emerald-500/10" },
+      { title: "Personal Commitment Statement", text: d.reflections.commitmentStatement, badge: "03", accent: "text-amber-400 bg-amber-500/10" },
+      { title: "Next Steps", text: d.reflections.nextSteps, badge: "04", accent: "text-sky-400 bg-sky-500/10" }
+    ];
+
+    document.getElementById("reflections-grid").innerHTML = reflectionItems.map(item => `
+      <article class="rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-4 hover:border-indigo-500/40 transition">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-mono text-xs font-bold ${item.accent}">
+          ${item.badge}
+        </div>
+        <h3 class="text-lg font-bold">${item.title}</h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${item.text}</p>
+      </article>
+    `).join("");
   </script>
 </body>
 </html>
