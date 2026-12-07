@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="nav-brand">Portfolio</a>
+      <nav class="nav-links">
+        <a href="#resume">Resume</a>
+        <a href="#internship">Internship</a>
+        <a href="#academic">Academic Work</a>
+        <a href="#reflections">Reflections</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1 id="hero-name"></h1>
+      <p class="subtitle" id="hero-title"></p>
+      <div class="hero-actions" id="hero-links"></div>
+    </section>
+
+    <!-- 1. Electronic Resume -->
+    <section id="resume" class="section">
+      <div class="section-header">
+        <h2>Electronic Resume</h2>
+        <div class="action-group">
+          <button onclick="window.print()" class="btn btn-primary">Print Resume</button>
+          <a id="download-resume-btn" href="#" download class="btn btn-outline">Download PDF</a>
+          <a id="email-resume-btn" href="#" class="btn btn-outline">Email Resume</a>
+        </div>
+      </div>
+
+      <div class="resume-sheet">
+        <div class="print-only-header">
+          <h1 id="print-name"></h1>
+          <p id="print-contact"></p>
+        </div>
+
+        <p id="resume-summary" class="resume-summary"></p>
+
+        <div class="resume-grid">
+          <div>
+            <h3>Experience</h3>
+            <div id="resume-experience"></div>
+
+            <h3>Education</h3>
+            <div id="resume-education"></div>
+          </div>
+
+          <div>
+            <h3>Technical Skills</h3>
+            <ul id="resume-skills" class="tag-list"></ul>
+
+            <h3>Certifications</h3>
+            <ul id="resume-certs" class="clean-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Internship Learning -->
+    <section id="internship" class="section">
+      <div class="section-header">
+        <h2>Internship Learning</h2>
+      </div>
+      <h3 id="intern-role" class="sub-heading"></h3>
+      <p id="intern-overview" class="section-desc"></p>
+
+      <div id="intern-tasks" class="stack-list"></div>
+
+      <div class="media-card">
+        <h3 id="video-title"></h3>
+        <video id="intern-video" controls preload="metadata">
+          <source id="intern-video-src" src="" type="video/mp4" />
+          Your browser does not support embedded video.
+        </video>
+        <p id="video-caption" class="caption"></p>
+      </div>
+    </section>
+
+    <!-- 3. Exemplary Academic Work -->
+    <section id="academic" class="section">
+      <div class="section-header">
+        <h2>Exemplary Academic Work</h2>
+        <span class="muted" id="sync-status"></span>
+      </div>
+      <div id="academic-grid" class="card-grid-3"></div>
+    </section>
+
+    <!-- 4. Reflections on College Life -->
+    <section id="reflections" class="section">
+      <div class="section-header">
+        <h2>Reflections on College Life</h2>
+      </div>
+      <div class="card-grid-2">
+        <article class="card">
+          <h3>Lessons Learned from College Life</h3>
+          <p id="ref-lessons"></p>
+        </article>
+        <article class="card">
+          <h3>Career Goals</h3>
+          <p id="ref-goals"></p>
+        </article>
+        <article class="card">
+          <h3>Personal Commitment Statement</h3>
+          <p id="ref-commitment"></p>
+        </article>
+        <article class="card">
+          <h3>Next Steps</h3>
+          <p id="ref-next"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p id="footer-text"></p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const d = PORTFOLIO_DATA;
+
+    // Profile & Header
+    document.title = `${d.profile.name} — Digital Portfolio`;
+    document.getElementById("nav-brand").textContent = d.profile.name;
+    document.getElementById("hero-name").textContent = d.profile.name;
+    document.getElementById("hero-title").textContent = `${d.profile.title} • ${d.profile.location}`;
+    document.getElementById("print-name").textContent = d.profile.name;
+    document.getElementById("print-contact").textContent = `${d.profile.email} | ${d.profile.location} | ${d.profile.github}`;
+    document.getElementById("download-resume-btn").href = d.profile.resumePdf;
+    document.getElementById("email-resume-btn").href = `mailto:${d.profile.email}?subject=Resume%20-%20${encodeURIComponent(d.profile.name)}`;
+    document.getElementById("footer-text").textContent = `© ${new Date().getFullYear()} ${d.profile.name} • Hosted on GitHub Pages`;
+
+    document.getElementById("hero-links").innerHTML = `
+      <a href="${d.profile.github}" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      <a href="${d.profile.linkedin}" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+      <a href="mailto:${d.profile.email}" class="btn btn-outline">${d.profile.email}</a>
+    `;
+
+    // Electronic Resume
+    document.getElementById("resume-summary").textContent = d.resume.summary;
+    document.getElementById("resume-experience").innerHTML = d.resume.experience.map(item => `
+      <div class="resume-item">
+        <div class="row-between"><strong>${item.role}</strong><span>${item.period}</span></div>
+        <div class="muted">${item.company}</div>
+        <ul>${item.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+      </div>
+    `).join("");
+
+    document.getElementById("resume-education").innerHTML = d.resume.education.map(edu => `
+      <div class="resume-item">
+        <div class="row-between"><strong>${edu.degree}</strong><span>${edu.period}</span></div>
+        <div class="muted">${edu.school}</div>
+        <p>${edu.details}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("resume-skills").innerHTML = d.resume.skills.map(s => `<li>${s}</li>`).join("");
+    document.getElementById("resume-certs").innerHTML = d.resume.certifications.map(c => `<li>${c}</li>`).join("");
+
+    // Internship Learning
+    document.getElementById("intern-role").textContent = d.internship.roleTitle;
+    document.getElementById("intern-overview").textContent = d.internship.overview;
+    document.getElementById("intern-tasks").innerHTML = d.internship.tasks.map(t => `
+      <article class="split-card">
+        <img src="${t.image}" alt="${t.title}" onerror="this.style.display='none'" />
+        <div class="split-body">
+          <h3>${t.title}</h3>
+          <p>${t.description}</p>
+          <span class="badge">Tools: ${t.tools}</span>
+        </div>
+      </article>
+    `).join("");
+
+    document.getElementById("video-title").textContent = d.internship.videoDemo.title;
+    document.getElementById("intern-video-src").src = d.internship.videoDemo.src;
+    document.getElementById("intern-video").load();
+    document.getElementById("video-caption").textContent = d.internship.videoDemo.caption;
+
+    // Exemplary Academic Work (Auto-Synced GitHub Repos + Manual Entries)
+    async function loadAcademicWork() {
+      const grid = document.getElementById("academic-grid");
+      const status = document.getElementById("sync-status");
+      const allProjects = [...d.academicWork];
+
+      if (d.githubSync && d.githubSync.enabled && d.githubSync.username && d.githubSync.username !== "yourusername") {
+        status.textContent = "Syncing GitHub projects...";
+        try {
+          const response = await fetch(
+            `https://api.github.com/users/${d.githubSync.username}/repos?sort=updated&per_page=30`
+          );
+
+          if (response.ok) {
+            const repos = await response.json();
+            const topic = (d.githubSync.filterTopic || "").toLowerCase();
+            const excluded = (d.githubSync.excludeRepos || []).map(r => r.toLowerCase());
+
+            const filteredRepos = repos
+              .filter(repo => !repo.fork)
+              .filter(repo => !excluded.includes(repo.name.toLowerCase()))
+              .filter(repo => !topic || (repo.topics && repo.topics.includes(topic)))
+              .slice(0, d.githubSync.maxRepos || 6);
+
+            const githubProjects = filteredRepos.map(repo => ({
+              title: repo.name.replace(/[-_]/g, " "),
+              type: repo.language ? `GitHub • ${repo.language}` : "GitHub Project",
+              image: `https://opengraph.githubassets.com/1/${d.githubSync.username}/${repo.name}`,
+              description: repo.description || "Source code, documentation, and implementation details on GitHub.",
+              liveUrl: repo.homepage || "",
+              repoUrl: repo.html_url,
+              isGitHub: true
+            }));
+
+            allProjects.unshift(...githubProjects);
+            status.textContent = githubProjects.length ? `Synced ${githubProjects.length} GitHub project(s)` : "";
+          } else {
+            status.textContent = "";
+          }
+        } catch (err) {
+          console.warn("GitHub sync skipped:", err);
+          status.textContent = "";
+        }
+      }
+
+      grid.innerHTML = allProjects.map(proj => {
+        let buttonsHtml = "";
+        if (proj.isGitHub) {
+          buttonsHtml = `
+            <div class="action-group" style="margin-top: auto;">
+              ${proj.liveUrl ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Test Live App</a>` : ""}
+              <a href="${proj.repoUrl}" target="_blank" rel="noopener" class="btn ${proj.liveUrl ? "btn-outline" : "btn-primary"} btn-sm">Source Code</a>
+            </div>
+          `;
+        } else {
+          buttonsHtml = `
+            <a href="${proj.linkUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${proj.linkLabel || "View Work"}</a>
+          `;
+        }
+
+        return `
+          <article class="card project-card">
+            <img src="${proj.image}" alt="${proj.title}" onerror="this.style.display='none'" />
+            <div class="card-body">
+              <span class="badge">${proj.type}</span>
+              <h3 style="text-transform: capitalize;">${proj.title}</h3>
+              <p>${proj.description}</p>
+              ${buttonsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    loadAcademicWork();
+
+    // Reflections on College Life
+    document.getElementById("ref-lessons").textContent = d.reflections.lessonsLearned;
+    document.getElementById("ref-goals").textContent = d.reflections.careerGoals;
+    document.getElementById("ref-commitment").textContent = d.reflections.commitmentStatement;
+    document.getElementById("ref-next").textContent = d.reflections.nextSteps;
+  </script>
+</body>
+</html>
